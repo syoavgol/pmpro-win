@@ -2,7 +2,6 @@
 #include "ndef.h"
 #include <stdio.h>
 #include <string.h>
-#include <assert.h>
 
 static int fails;
 #define CHECK(c, msg) do { if (!(c)) { printf("FAIL: %s\n", msg); fails++; } } while (0)
@@ -11,7 +10,7 @@ static void test_text(void)
 {
     ndef_message m;
     ndef_msg_init(&m);
-    assert(ndef_add_text(&m, "en", "Hello") == 0);
+    CHECK(ndef_add_text(&m, "en", "Hello") == 0, "text add");
 
     uint8_t buf[256];
     int n = ndef_encode(&m, buf, sizeof buf);
